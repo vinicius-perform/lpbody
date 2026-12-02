@@ -223,10 +223,17 @@ export async function appendLeadViaAppsScript(
   }
 
   const text = await response.text();
-  if (text.trim().startsWith("{")) {
+  try {
     const parsed = JSON.parse(text) as { ok?: boolean; error?: string };
-    if (parsed.ok === false) {
-      throw new Error(parsed.error || "Apps Script returned ok=false");
+    if (parsed.ok !== true) {
+      throw new Error(parsed.error || "Apps Script returned ok !== true");
     }
+  } catch (err) {
+    if (err instanceof SyntaxError) {
+      throw new Error(
+        "Resposta inesperada do Google Apps Script (verifique se a implantação está publicada para 'Qualquer pessoa').",
+      );
+    }
+    throw err;
   }
 }
