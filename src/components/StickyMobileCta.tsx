@@ -8,21 +8,33 @@ export function StickyMobileCta() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const formEl = document.getElementById("form-candidatura");
-    if (!formEl) return;
+    const selectionEl = document.getElementById("como-funciona");
+    if (!selectionEl) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          // Exibe apenas no mobile quando o formulário principal não estiver visível
-          setVisible(!entry.isIntersecting);
-        }
-      },
-      { threshold: 0.08 },
-    );
+    let rafId = 0;
 
-    observer.observe(formEl);
-    return () => observer.disconnect();
+    const updateVisibility = () => {
+      rafId = 0;
+      const rect = selectionEl.getBoundingClientRect();
+      // Exibe somente a partir da seção PROCESSO DE SELEÇÃO (#como-funciona) em diante
+      const reachedSelection = rect.top <= window.innerHeight * 0.85;
+      setVisible(reachedSelection);
+    };
+
+    const handleScrollOrResize = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateVisibility);
+    };
+
+    updateVisibility();
+    window.addEventListener("scroll", handleScrollOrResize, { passive: true });
+    window.addEventListener("resize", handleScrollOrResize, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleScrollOrResize);
+      window.removeEventListener("resize", handleScrollOrResize);
+    };
   }, []);
 
   if (!visible) return null;

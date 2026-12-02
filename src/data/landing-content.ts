@@ -72,9 +72,9 @@ export const LANDING_CONTENT = {
   hero: {
     badge: "SELEÇÃO OFICIAL • PACIENTE MODELO",
     headline:
-      "Contorno corporal definido e pele visivelmente mais lisa — em condições exclusivas.",
+      "Tratamento médico de celulite, flacidez e irregularidades glúteas.",
     subheadline:
-      "A Bodyincision abriu a seleção para o Programa Paciente Modelo. Candidate-se agora para ter a possibilidade de realizar protocolos avançados em estética corporal e tratamento de celulites com condições diferenciadas.",
+      "Avaliação individualizada para queixas relacionadas ao contorno corporal, com foco em segurança, planejamento e indicação responsável.",
     benefits: [
       {
         id: "conditions",
@@ -89,9 +89,10 @@ export const LANDING_CONTENT = {
         text: "Avaliação presencial individualizada e acompanhamento completo.",
       },
     ],
-    // Imagem de estúdio em WebP otimizada localmente para LCP da Hero
-    backgroundImage: "/images/hero-editorial.webp",
-    backgroundAlt: "Protocolos em estética corporal Bodyincision em iluminação azul safira",
+    // Imagem oficial da Hero otimizada localmente em WebP (1454x1082)
+    backgroundImage: "/images/hero-oficial.webp",
+    mobileBackgroundImage: "/images/hero-oficial.webp",
+    backgroundAlt: "Resultado Antes e Depois — Protocolo corporal Bodyincision",
   },
   form: {
     title: "Candidate-se à seleção agora",
