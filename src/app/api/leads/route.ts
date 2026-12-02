@@ -149,7 +149,6 @@ export async function POST(request: NextRequest) {
     typeof rawBody.faixa_investimento === "string"
       ? rawBody.faixa_investimento.trim()
       : "";
-  const consentimento = rawBody.consentimento_contato === true;
 
   const errors: Record<string, string> = {};
 
@@ -164,11 +163,6 @@ export async function POST(request: NextRequest) {
 
   if (!ALLOWED_INVESTMENT_VALUES.has(faixaInvestimento)) {
     errors.faixa_investimento = "Selecione uma faixa de investimento válida.";
-  }
-
-  if (!consentimento) {
-    errors.consentimento_contato =
-      "É necessário aceitar o contato e a Política de Privacidade.";
   }
 
   if (Object.keys(errors).length > 0) {

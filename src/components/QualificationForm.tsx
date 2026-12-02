@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { TrackedLink } from "./TrackedLink";
 import {
   INVESTMENT_OPTIONS,
   LANDING_CONTENT,
@@ -35,7 +34,6 @@ interface FieldErrors {
   nome?: string;
   whatsapp?: string;
   faixa_investimento?: string;
-  consentimento_contato?: string;
 }
 
 export function QualificationForm() {
@@ -47,7 +45,6 @@ export function QualificationForm() {
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [faixaInvestimento, setFaixaInvestimento] = useState<InvestmentOptionValue | "">("");
-  const [consentimento, setConsentimento] = useState(false);
   const [honeypot, setHoneypot] = useState("");
 
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -122,11 +119,6 @@ export function QualificationForm() {
       nextErrors.faixa_investimento = "Selecione sua faixa prevista de investimento.";
     }
 
-    if (!consentimento) {
-      nextErrors.consentimento_contato =
-        "É necessário concordar com o contato e com a Política de Privacidade.";
-    }
-
     return nextErrors;
   };
 
@@ -187,7 +179,7 @@ export function QualificationForm() {
         whatsapp: phoneDigits,
         whatsapp_formatado: whatsapp,
         faixa_investimento: faixaInvestimento,
-        consentimento_contato: consentimento,
+        consentimento_contato: true,
         origem: "landing_page_paciente_modelo",
         utm_source: tracking.utm_source,
         utm_medium: tracking.utm_medium,
@@ -402,43 +394,6 @@ export function QualificationForm() {
             </p>
           )}
         </fieldset>
-
-        {/* Consentimento LGPD */}
-        <div>
-          <label className="flex items-start gap-2.5 cursor-pointer text-xs leading-relaxed text-ink-muted">
-            <input
-              type="checkbox"
-              name="consentimento_contato"
-              checked={consentimento}
-              onChange={(e) => {
-                handleFirstInteraction();
-                setConsentimento(e.target.checked);
-                if (errors.consentimento_contato) {
-                  setErrors((prev) => ({
-                    ...prev,
-                    consentimento_contato: undefined,
-                  }));
-                }
-              }}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-ink/30 accent-burgundy cursor-pointer"
-            />
-            <span>
-              {LANDING_CONTENT.form.consentText}{" "}
-              <TrackedLink
-                href="/politica-de-privacidade"
-                className="font-semibold text-burgundy underline underline-offset-2 hover:text-crimson"
-              >
-                {LANDING_CONTENT.form.privacyLinkText}
-              </TrackedLink>
-              .
-            </span>
-          </label>
-          {errors.consentimento_contato && (
-            <p className="mt-1 text-xs font-medium text-crimson">
-              {errors.consentimento_contato}
-            </p>
-          )}
-        </div>
 
         {/* Feedback de erro / sucesso */}
         {serverError && (
