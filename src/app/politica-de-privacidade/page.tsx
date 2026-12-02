@@ -7,9 +7,9 @@ import { ArrowLeftIcon } from "@/components/Icons";
 import { TrackedLink } from "@/components/TrackedLink";
 
 export const metadata: Metadata = {
-  title: "Política de Privacidade | Bodincision",
+  title: "Política de Privacidade | Bodyincision",
   description:
-    "Política de Privacidade e proteção de dados pessoais da Bodincision em conformidade com a LGPD.",
+    "Política de Privacidade e proteção de dados pessoais da Bodyincision em conformidade com a LGPD.",
 };
 
 export default function PoliticaPrivacidadePage() {
@@ -19,7 +19,7 @@ export default function PoliticaPrivacidadePage() {
     <>
       <header className="border-b border-white/10 bg-espresso py-6 text-white">
         <div className="mx-auto flex max-w-[900px] items-center justify-between px-4 sm:px-6">
-          <TrackedLink href="/" aria-label="Voltar para a página inicial da Bodincision">
+          <TrackedLink href="/" aria-label="Voltar para a página inicial da Bodyincision">
             <BrandLogo variant="light" size="sm" />
           </TrackedLink>
           <TrackedLink
@@ -52,7 +52,7 @@ export default function PoliticaPrivacidadePage() {
               Os dados pessoais fornecidos no formulário de candidatura ao Programa Paciente Modelo
               (nome completo, telefone WhatsApp com DDD e disponibilidade prevista de investimento)
               são coletados exclusivamente para viabilizar o contato da equipe comercial e de
-              atendimento da Bodincision, apresentar informações sobre o programa e verificar a
+              atendimento da Bodyincision, apresentar informações sobre o programa e verificar a
               possibilidade de agendamento de avaliação.
             </p>
           </section>
@@ -70,7 +70,7 @@ export default function PoliticaPrivacidadePage() {
           <section className="space-y-3 text-[15px] leading-[1.75] text-ink-muted">
             <h2 className="text-lg font-semibold text-ink">3. Compartilhamento e mensuração</h2>
             <p>
-              A Bodincision não comercializa dados pessoais. Os registros de candidatura podem ser
+              A Bodyincision não comercializa dados pessoais. Os registros de candidatura podem ser
               processados em ferramentas seguras de gestão de relacionamento (CRM) e automação de
               atendimento contratadas pela empresa. Ferramentas de mensuração e mídia recebem apenas
               eventos técnicos agregados de navegação e conversão, sem transmissão de nome,

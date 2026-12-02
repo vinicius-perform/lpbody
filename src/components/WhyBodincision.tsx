@@ -4,7 +4,7 @@ import { LANDING_CONTENT } from "@/data/landing-content";
 import { CheckIcon } from "./Icons";
 
 export function WhyBodincision() {
-  const { whyBodincision } = LANDING_CONTENT;
+  const { whyBodyincision: whyBodincision } = LANDING_CONTENT;
 
   return (
     <section

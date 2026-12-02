@@ -12,7 +12,7 @@ export function BrandLogo({ variant = "light", size = "md" }: BrandLogoProps) {
   const markSize = size === "sm" ? "h-8 w-8" : "h-9 w-9";
 
   return (
-    <div className="inline-flex items-center gap-3 select-none" aria-label="Bodincision">
+    <div className="inline-flex items-center gap-3 select-none" aria-label="Bodyincision">
       <svg
         className={markSize}
         viewBox="0 0 40 40"
@@ -48,7 +48,7 @@ export function BrandLogo({ variant = "light", size = "md" }: BrandLogoProps) {
         <span
           className={`text-[17px] sm:text-[18px] font-semibold tracking-[0.18em] uppercase ${textColor}`}
         >
-          Bodincision
+          Bodyincision
         </span>
         <span
           className={`mt-1 text-[9px] font-medium tracking-[0.24em] uppercase ${subColor}`}

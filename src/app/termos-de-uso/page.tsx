@@ -7,9 +7,9 @@ import { ArrowLeftIcon } from "@/components/Icons";
 import { TrackedLink } from "@/components/TrackedLink";
 
 export const metadata: Metadata = {
-  title: "Termos de Uso | Bodincision",
+  title: "Termos de Uso | Bodyincision",
   description:
-    "Termos e condições de uso da página institucional do Programa Paciente Modelo da Bodincision.",
+    "Termos e condições de uso da página institucional do Programa Paciente Modelo da Bodyincision.",
 };
 
 export default function TermosDeUsoPage() {
@@ -19,7 +19,7 @@ export default function TermosDeUsoPage() {
     <>
       <header className="border-b border-white/10 bg-espresso py-6 text-white">
         <div className="mx-auto flex max-w-[900px] items-center justify-between px-4 sm:px-6">
-          <TrackedLink href="/" aria-label="Voltar para a página inicial da Bodincision">
+          <TrackedLink href="/" aria-label="Voltar para a página inicial da Bodyincision">
             <BrandLogo variant="light" size="sm" />
           </TrackedLink>
           <TrackedLink
@@ -50,7 +50,7 @@ export default function TermosDeUsoPage() {
             <h2 className="text-lg font-semibold text-ink">1. Natureza informativa</h2>
             <p>
               Esta página tem caráter informativo e destina-se à captação de candidaturas de
-              interessadas em conhecer o Programa Paciente Modelo da Bodincision. O preenchimento do
+              interessadas em conhecer o Programa Paciente Modelo da Bodyincision. O preenchimento do
               formulário não garante seleção automática nem substitui a avaliação presencial.
             </p>
           </section>
@@ -61,14 +61,14 @@ export default function TermosDeUsoPage() {
               A participação no programa está condicionada à análise de perfil, avaliação técnica
               individualizada, critérios de elegibilidade e disponibilidade de agenda da unidade.
               Condições comerciais específicas são apresentadas exclusivamente pela equipe oficial
-              da Bodincision durante o atendimento.
+              da Bodyincision durante o atendimento.
             </p>
           </section>
 
           <section className="space-y-3 text-[15px] leading-[1.75] text-ink-muted">
             <h2 className="text-lg font-semibold text-ink">3. Propriedade intelectual</h2>
             <p>
-              A marca Bodincision, textos, layout, logomarca e materiais audiovisuais exibidos nesta
+              A marca Bodyincision, textos, layout, logomarca e materiais audiovisuais exibidos nesta
               página são protegidos pela legislação de propriedade intelectual, sendo vedada sua
               reprodução não autorizada.
             </p>

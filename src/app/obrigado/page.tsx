@@ -7,9 +7,9 @@ import { Footer } from "@/components/Footer";
 import { ThankYouClient } from "@/components/ThankYouClient";
 
 export const metadata: Metadata = {
-  title: "Candidatura Recebida | Bodincision",
+  title: "Candidatura Recebida | Bodyincision",
   description:
-    "Recebemos sua candidatura ao programa paciente modelo da Bodincision.",
+    "Recebemos sua candidatura ao programa paciente modelo da Bodyincision.",
   robots: {
     index: false,
     follow: false,

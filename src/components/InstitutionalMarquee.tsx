@@ -27,7 +27,7 @@ export function InstitutionalMarquee() {
   return (
     <div
       className="relative overflow-hidden border-y border-white/10 bg-[#170B0B] py-3.5"
-      aria-label="Bodincision — Estética Corporal e Programa Paciente Modelo"
+      aria-label="Bodyincision — Estética Corporal e Programa Paciente Modelo"
     >
       <div className="animate-marquee">
         {renderTrack("a")}

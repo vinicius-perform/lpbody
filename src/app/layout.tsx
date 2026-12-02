@@ -24,20 +24,20 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Bodincision | Programa Paciente Modelo — Estética Corporal",
+  title: "Bodyincision | Programa Paciente Modelo — Estética Corporal",
   description:
-    "Participe da seleção de pacientes modelo da Bodincision e tenha acesso à possibilidade de realizar tratamentos estéticos corporais em condições diferenciadas, mediante avaliação individualizada.",
+    "Participe da seleção de pacientes modelo da Bodyincision e tenha acesso à possibilidade de realizar tratamentos estéticos corporais em condições diferenciadas, mediante avaliação individualizada.",
   robots: {
     index: true,
     follow: true,
   },
   openGraph: {
-    title: "Bodincision | Programa Paciente Modelo",
+    title: "Bodyincision | Programa Paciente Modelo",
     description:
-      "Seu próximo passo para transformar o contorno do seu corpo começa aqui. Candidate-se ao processo de seleção da Bodincision.",
+      "Seu próximo passo para transformar o contorno do seu corpo começa aqui. Candidate-se ao processo de seleção da Bodyincision.",
     type: "website",
     locale: "pt_BR",
-    siteName: "Bodincision",
+    siteName: "Bodyincision",
   },
 };
 
