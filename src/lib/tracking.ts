@@ -81,20 +81,38 @@ export function trackFormSubmitConfirmed(eventId: string) {
   });
 }
 
-export function trackLeadConfirmed(eventId: string) {
-  // Disparado exclusivamente após confirmação real do servidor (/api/leads)
+export function trackLeadConfirmed(eventId: string, leadValue: number) {
+  // Otimiza as campanhas somente para faixas qualificadas (leadValue > 0: 8 a 12 mil e acima de 12 mil)
+  if (leadValue <= 0) {
+    pushDataLayer("unqualified_lead_submitted", {
+      form_name: "paciente_modelo",
+      event_id: eventId,
+      value: 0,
+      currency: "BRL",
+    });
+    return;
+  }
+
   pushDataLayer("generate_lead", {
     form_name: "paciente_modelo",
     event_id: eventId,
+    value: leadValue,
+    currency: "BRL",
   });
   sendGtagEvent("generate_lead", {
     form_name: "paciente_modelo",
     event_id: eventId,
+    value: leadValue,
+    currency: "BRL",
   });
   sendFbqEvent(
     "track",
     "Lead",
-    { content_name: "Programa Paciente Modelo" },
+    {
+      content_name: "Programa Paciente Modelo",
+      value: leadValue,
+      currency: "BRL",
+    },
     { eventID: eventId },
   );
 }

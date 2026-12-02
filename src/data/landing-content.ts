@@ -30,20 +30,28 @@ export const INVESTMENT_OPTIONS = [
     id: "under_8k",
     value: "Menos de R$ 8 mil",
     label: "Menos de R$ 8 mil",
+    leadValue: 0,
   },
   {
     id: "8k_to_12k",
     value: "De R$ 8 mil a R$ 12 mil",
     label: "De R$ 8 mil a R$ 12 mil",
+    leadValue: 1000,
   },
   {
     id: "above_12k",
     value: "Acima de R$ 12 mil",
     label: "Acima de R$ 12 mil",
+    leadValue: 3000,
   },
 ] as const;
 
 export type InvestmentOptionValue = (typeof INVESTMENT_OPTIONS)[number]["value"];
+
+export function getLeadValueByInvestment(investment: string): number {
+  const match = INVESTMENT_OPTIONS.find((opt) => opt.value === investment);
+  return match ? match.leadValue : 0;
+}
 
 export const SITE_CONFIG = {
   brandName: "Bodyincision",

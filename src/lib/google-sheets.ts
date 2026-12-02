@@ -7,13 +7,16 @@ export interface LeadRecord {
   nome: string;
   whatsapp: string;
   faixa_investimento: string;
-  consentimento_contato: boolean;
+  value: number;
   origem: string;
   utm_source: string;
   utm_medium: string;
   utm_campaign: string;
   utm_content: string;
   utm_term: string;
+  campaign_id: string;
+  adset_id: string;
+  ad_id: string;
   fbclid: string;
   gclid: string;
   landing_page: string;
@@ -25,13 +28,16 @@ export const SHEET_HEADERS = [
   "nome",
   "whatsapp",
   "faixa_investimento",
-  "consentimento_contato",
+  "value",
   "origem",
   "utm_source",
   "utm_medium",
   "utm_campaign",
   "utm_content",
   "utm_term",
+  "campaign_id",
+  "adset_id",
+  "ad_id",
   "fbclid",
   "gclid",
   "landing_page",
@@ -134,8 +140,7 @@ export async function appendLeadViaGoogleSheetsApi(lead: LeadRecord): Promise<vo
     }
   }
 
-  // Verifica se o cabeçalho existe na linha 1; se vazio, cria automaticamente
-  const headerRange = `${sheetName}!A1:N1`;
+  const headerRange = `${sheetName}!A1:Q1`;
   const checkRes = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(
       spreadsheetId,
@@ -166,19 +171,22 @@ export async function appendLeadViaGoogleSheetsApi(lead: LeadRecord): Promise<vo
     }
   }
 
-  const appendRange = `${sheetName}!A:N`;
+  const appendRange = `${sheetName}!A:Q`;
   const rowValues = [
     lead.data_cadastro,
     lead.nome,
     lead.whatsapp,
     lead.faixa_investimento,
-    lead.consentimento_contato ? "Sim" : "Não",
+    lead.value,
     lead.origem,
     lead.utm_source,
     lead.utm_medium,
     lead.utm_campaign,
     lead.utm_content,
     lead.utm_term,
+    lead.campaign_id,
+    lead.adset_id,
+    lead.ad_id,
     lead.fbclid,
     lead.gclid,
     lead.landing_page,

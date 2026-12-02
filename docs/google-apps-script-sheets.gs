@@ -2,16 +2,15 @@
  * Google Apps Script para conectar a landing page Bodyincision diretamente à planilha:
  * https://docs.google.com/spreadsheets/d/1cxPOe99E8lmpMegcVpT3Ys9KApe_YPaJoDwHSl50wYo/edit
  *
- * Como ativar:
+ * Como atualizar:
  * 1. Cole todo este código no editor do Apps Script e salve (Ctrl + S).
- * 2. No menu superior do editor, selecione "testarPlanilha" (ao lado de Depuração)
- *    e clique em "Executar" para autorizar o acesso à planilha.
- * 3. Depois, clique em: Implantar > Gerenciar implantações > Editar (lápis)
- *    (ou Implantar > Nova implantação > Tipo: App da Web):
+ * 2. Se já tinha colunas antigas na aba "Leads", limpe as linhas antigas da aba para
+ *    que o novo cabeçalho de 17 colunas seja criado automaticamente na linha 1.
+ * 3. Clique em: Implantar > Gerenciar implantações > Editar (lápis)
  *    - Versão: Nova versão
- *    - Executar como: Eu (sua conta Google)
+ *    - Executar como: Eu
  *    - Quem pode acessar: Qualquer pessoa
- * 4. Se for gerada uma nova URL (/exec), copie e me envie.
+ *    - Clique em Implantar.
  */
 
 const SPREADSHEET_ID = "1cxPOe99E8lmpMegcVpT3Ys9KApe_YPaJoDwHSl50wYo";
@@ -22,17 +21,28 @@ const HEADERS = [
   "nome",
   "whatsapp",
   "faixa_investimento",
-  "consentimento_contato",
+  "value",
   "origem",
   "utm_source",
   "utm_medium",
   "utm_campaign",
   "utm_content",
   "utm_term",
+  "campaign_id",
+  "adset_id",
+  "ad_id",
   "fbclid",
   "gclid",
   "landing_page",
 ];
+
+function resolveLeadValue_(payload) {
+  if (typeof payload.value === "number") return payload.value;
+  const faixa = String(payload.faixa_investimento || "");
+  if (faixa === "Acima de R$ 12 mil") return 3000;
+  if (faixa === "De R$ 8 mil a R$ 12 mil") return 1000;
+  return 0;
+}
 
 function appendLeadRow_(payload) {
   const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
@@ -52,13 +62,16 @@ function appendLeadRow_(payload) {
     payload.nome || "",
     payload.whatsapp || "",
     payload.faixa_investimento || "",
-    payload.consentimento_contato ? "Sim" : "Não",
+    resolveLeadValue_(payload),
     payload.origem || "",
     payload.utm_source || "",
     payload.utm_medium || "",
     payload.utm_campaign || "",
     payload.utm_content || "",
     payload.utm_term || "",
+    payload.campaign_id || "",
+    payload.adset_id || "",
+    payload.ad_id || "",
     payload.fbclid || "",
     payload.gclid || "",
     payload.landing_page || "",
@@ -68,11 +81,15 @@ function appendLeadRow_(payload) {
 function testarPlanilha() {
   appendLeadRow_({
     data_cadastro: new Date().toISOString(),
-    nome: "Teste Autorizacao Apps Script",
+    nome: "Teste Atualizado Bodyincision",
     whatsapp: "11999999999",
-    faixa_investimento: "De R$ 8 mil a R$ 12 mil",
-    consentimento_contato: true,
+    faixa_investimento: "Acima de R$ 12 mil",
+    value: 3000,
     origem: "teste_editor_apps_script",
+    utm_source: "meta",
+    campaign_id: "120210000000001",
+    adset_id: "120210000000002",
+    ad_id: "120210000000003",
   });
 }
 

@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { INVESTMENT_OPTIONS } from "@/data/landing-content";
+import {
+  getLeadValueByInvestment,
+  INVESTMENT_OPTIONS,
+} from "@/data/landing-content";
 import {
   appendLeadViaAppsScript,
   appendLeadViaGoogleSheetsApi,
@@ -44,17 +47,20 @@ function cleanupOldEntries(now: number) {
 async function sendMetaCapiLead(params: {
   eventId: string;
   eventSourceUrl: string;
+  leadValue: number;
   clientIp: string;
   userAgent: string;
   fbp?: string;
   fbc?: string;
 }) {
+  // Otimiza campanhas exclusivamente para leads >= R$ 8 mil (value > 0)
+  if (params.leadValue <= 0) return;
+
   const pixelId = process.env.META_PIXEL_ID?.trim();
   const accessToken = process.env.META_CAPI_ACCESS_TOKEN?.trim();
   if (!pixelId || !accessToken) return;
 
-  // Privacidade estrita: NÃO transmite dados pessoais (nome/telefone), faixa de investimento
-  // nem informações sensíveis de saúde. Apenas event_id para deduplicação e sinais técnicos.
+  // Privacidade estrita: NÃO transmite dados pessoais (nome/telefone) nem informações de saúde.
   const userData: Record<string, string> = {};
   if (params.clientIp && params.clientIp !== "unknown") {
     userData.client_ip_address = params.clientIp;
@@ -76,6 +82,8 @@ async function sendMetaCapiLead(params: {
         user_data: userData,
         custom_data: {
           content_name: "Programa Paciente Modelo",
+          value: params.leadValue,
+          currency: "BRL",
         },
       },
     ],
@@ -214,17 +222,22 @@ export async function POST(request: NextRequest) {
   const sanitizeStr = (val: unknown, maxLen = 250) =>
     typeof val === "string" ? val.trim().slice(0, maxLen) : "";
 
+  const leadValue = getLeadValueByInvestment(faixaInvestimento);
+
   const leadPayload: LeadRecord = {
     nome,
     whatsapp: whatsappDigits,
     faixa_investimento: faixaInvestimento,
-    consentimento_contato: true,
+    value: leadValue,
     origem: sanitizeStr(rawBody.origem, 100) || "landing_page_paciente_modelo",
     utm_source: sanitizeStr(rawBody.utm_source, 150),
     utm_medium: sanitizeStr(rawBody.utm_medium, 150),
     utm_campaign: sanitizeStr(rawBody.utm_campaign, 150),
     utm_content: sanitizeStr(rawBody.utm_content, 150),
     utm_term: sanitizeStr(rawBody.utm_term, 150),
+    campaign_id: sanitizeStr(rawBody.campaign_id, 120),
+    adset_id: sanitizeStr(rawBody.adset_id, 120),
+    ad_id: sanitizeStr(rawBody.ad_id, 120),
     fbclid: sanitizeStr(rawBody.fbclid, 200),
     gclid: sanitizeStr(rawBody.gclid, 200),
     landing_page: sanitizeStr(rawBody.landing_page, 500),
@@ -268,12 +281,13 @@ export async function POST(request: NextRequest) {
     await Promise.all(tasks);
     recentSubmissionsByPhone.set(whatsappDigits, now);
 
-    // Dispara CAPI deduplicada com o mesmo event_id sem enviar PII
+    // Dispara CAPI deduplicada com o mesmo event_id e value somente se leadValue > 0
     const eventId = sanitizeStr(rawBody.event_id, 100);
     if (eventId) {
       await sendMetaCapiLead({
         eventId,
         eventSourceUrl: leadPayload.landing_page || request.url,
+        leadValue,
         clientIp,
         userAgent: request.headers.get("user-agent") || "",
         fbp: sanitizeStr(rawBody.fbp, 150) || undefined,

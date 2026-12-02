@@ -4,6 +4,9 @@ export const TRACKING_QUERY_KEYS = [
   "utm_campaign",
   "utm_content",
   "utm_term",
+  "campaign_id",
+  "adset_id",
+  "ad_id",
   "fbclid",
   "gclid",
 ] as const;
@@ -14,6 +17,9 @@ export interface TrackingParams {
   utm_campaign: string;
   utm_content: string;
   utm_term: string;
+  campaign_id: string;
+  adset_id: string;
+  ad_id: string;
   fbclid: string;
   gclid: string;
   landing_page: string;
@@ -27,6 +33,9 @@ const EMPTY_PARAMS: TrackingParams = {
   utm_campaign: "",
   utm_content: "",
   utm_term: "",
+  campaign_id: "",
+  adset_id: "",
+  ad_id: "",
   fbclid: "",
   gclid: "",
   landing_page: "",
@@ -54,6 +63,22 @@ export function captureTrackingParams(): TrackingParams {
     utm_campaign: searchParams.get("utm_campaign") ?? stored.utm_campaign ?? "",
     utm_content: searchParams.get("utm_content") ?? stored.utm_content ?? "",
     utm_term: searchParams.get("utm_term") ?? stored.utm_term ?? "",
+    campaign_id:
+      searchParams.get("campaign_id") ??
+      searchParams.get("meta_campaign_id") ??
+      searchParams.get("utm_id") ??
+      stored.campaign_id ??
+      "",
+    adset_id:
+      searchParams.get("adset_id") ??
+      searchParams.get("meta_adset_id") ??
+      stored.adset_id ??
+      "",
+    ad_id:
+      searchParams.get("ad_id") ??
+      searchParams.get("meta_ad_id") ??
+      stored.ad_id ??
+      "",
     fbclid: searchParams.get("fbclid") ?? stored.fbclid ?? "",
     gclid: searchParams.get("gclid") ?? stored.gclid ?? "",
     landing_page: stored.landing_page || window.location.href,

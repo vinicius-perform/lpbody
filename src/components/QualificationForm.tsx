@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
+  getLeadValueByInvestment,
   INVESTMENT_OPTIONS,
   LANDING_CONTENT,
   type InvestmentOptionValue,
@@ -179,13 +180,15 @@ export function QualificationForm() {
         whatsapp: phoneDigits,
         whatsapp_formatado: whatsapp,
         faixa_investimento: faixaInvestimento,
-        consentimento_contato: true,
         origem: "landing_page_paciente_modelo",
         utm_source: tracking.utm_source,
         utm_medium: tracking.utm_medium,
         utm_campaign: tracking.utm_campaign,
         utm_content: tracking.utm_content,
         utm_term: tracking.utm_term,
+        campaign_id: tracking.campaign_id,
+        adset_id: tracking.adset_id,
+        ad_id: tracking.ad_id,
         fbclid: tracking.fbclid,
         gclid: tracking.gclid,
         landing_page: tracking.landing_page || window.location.href,
@@ -222,9 +225,10 @@ export function QualificationForm() {
         return;
       }
 
+      const leadValue = getLeadValueByInvestment(faixaInvestimento);
       markPhoneSubmitted(phoneDigits);
       trackFormSubmitConfirmed(eventId);
-      trackLeadConfirmed(eventId);
+      trackLeadConfirmed(eventId, leadValue);
 
       setSuccessMessage("Candidatura confirmada! Redirecionando...");
       const nextUrl = appendTrackingParamsToPath("/obrigado");
