@@ -32,6 +32,12 @@ const HEADERS = [
   "landing_page",
 ];
 
+function doGet() {
+  return ContentService.createTextOutput(
+    JSON.stringify({ ok: true, service: "Bodyincision Sheets Webhook" })
+  ).setMimeType(ContentService.MimeType.JSON);
+}
+
 function doPost(e) {
   try {
     const payload = JSON.parse(e.postData.contents || "{}");
