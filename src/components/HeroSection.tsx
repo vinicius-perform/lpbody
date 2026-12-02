@@ -26,6 +26,7 @@ export function HeroSection() {
           alt=""
           fill
           priority
+          fetchPriority="high"
           sizes="100vw"
           quality={82}
           className="object-cover object-right opacity-45 sm:opacity-55"

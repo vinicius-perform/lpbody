@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { TrackedLink } from "./TrackedLink";
 import {
   INVESTMENT_OPTIONS,
   LANDING_CONTENT,
@@ -54,11 +54,9 @@ export function QualificationForm() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [privacyHref, setPrivacyHref] = useState("/politica-de-privacidade");
 
   useEffect(() => {
     captureTrackingParams();
-    setPrivacyHref(appendTrackingParamsToPath("/politica-de-privacidade"));
   }, []);
 
   useEffect(() => {
@@ -426,12 +424,12 @@ export function QualificationForm() {
             />
             <span>
               {LANDING_CONTENT.form.consentText}{" "}
-              <Link
-                href={privacyHref}
+              <TrackedLink
+                href="/politica-de-privacidade"
                 className="font-semibold text-burgundy underline underline-offset-2 hover:text-crimson"
               >
                 {LANDING_CONTENT.form.privacyLinkText}
-              </Link>
+              </TrackedLink>
               .
             </span>
           </label>

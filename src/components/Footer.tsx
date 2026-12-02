@@ -1,22 +1,11 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
-import Link from "next/link";
+import React from "react";
 import { LANDING_CONTENT, SITE_CONFIG } from "@/data/landing-content";
-import { appendTrackingParamsToPath } from "@/lib/utm";
 import { BrandLogo } from "./BrandLogo";
+import { TrackedLink } from "./TrackedLink";
 
 export function Footer() {
-  const [privacyUrl, setPrivacyUrl] = useState("/politica-de-privacidade");
-  const [termsUrl, setTermsUrl] = useState("/termos-de-uso");
-
-  useEffect(() => {
-    setPrivacyUrl(appendTrackingParamsToPath("/politica-de-privacidade"));
-    setTermsUrl(appendTrackingParamsToPath("/termos-de-uso"));
-  }, []);
-
   return (
-    <footer className="border-t border-white/10 bg-[#0B0606] py-12 sm:py-14 text-[#B8ABA5]">
+    <footer className="border-t border-white/10 bg-[#0B0606] pt-12 pb-24 sm:pt-14 md:pb-14 text-[#B8ABA5]">
       <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="space-y-4">
@@ -31,19 +20,22 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col gap-3 md:items-end">
-            <nav aria-label="Links legais" className="flex flex-wrap items-center gap-6 text-xs font-medium text-[#D5CCC7]">
-              <Link
-                href={privacyUrl}
+            <nav
+              aria-label="Links legais"
+              className="flex flex-wrap items-center gap-6 text-xs font-medium text-[#D5CCC7]"
+            >
+              <TrackedLink
+                href="/politica-de-privacidade"
                 className="transition-colors hover:text-white underline-offset-4 hover:underline"
               >
                 Política de Privacidade
-              </Link>
-              <Link
-                href={termsUrl}
+              </TrackedLink>
+              <TrackedLink
+                href="/termos-de-uso"
                 className="transition-colors hover:text-white underline-offset-4 hover:underline"
               >
                 Termos de Uso
-              </Link>
+              </TrackedLink>
             </nav>
             <p className="text-xs text-[#8D7E78]">{LANDING_CONTENT.footer.copyright}</p>
           </div>

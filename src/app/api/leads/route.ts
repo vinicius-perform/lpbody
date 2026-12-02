@@ -1,0 +1,287 @@
+import { NextRequest, NextResponse } from "next/server";
+import { INVESTMENT_OPTIONS } from "@/data/landing-content";
+import { isValidBrazilianPhone, normalizePhoneDigits } from "@/lib/phone";
+
+const ALLOWED_INVESTMENT_VALUES = new Set<string>(
+  INVESTMENT_OPTIONS.map((opt) => opt.value),
+);
+
+// Proteção em memória contra envios duplicados consecutivos e spam em rajada
+const recentSubmissionsByPhone = new Map<string, number>();
+const rateLimitByIp = new Map<string, { count: number; resetAt: number }>();
+
+const DUPLICATE_WINDOW_MS = 10 * 60 * 1000; // 10 minutos
+const IP_WINDOW_MS = 15 * 60 * 1000;
+const IP_MAX_ATTEMPTS = 12;
+
+function getClientIp(request: NextRequest): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    return forwarded.split(",")[0]?.trim() || "unknown";
+  }
+  return request.headers.get("x-real-ip") || "unknown";
+}
+
+function cleanupOldEntries(now: number) {
+  if (recentSubmissionsByPhone.size > 500) {
+    for (const [key, ts] of recentSubmissionsByPhone.entries()) {
+      if (now - ts > DUPLICATE_WINDOW_MS) recentSubmissionsByPhone.delete(key);
+    }
+  }
+  if (rateLimitByIp.size > 500) {
+    for (const [key, entry] of rateLimitByIp.entries()) {
+      if (now > entry.resetAt) rateLimitByIp.delete(key);
+    }
+  }
+}
+
+async function sendMetaCapiLead(params: {
+  eventId: string;
+  eventSourceUrl: string;
+  clientIp: string;
+  userAgent: string;
+  fbp?: string;
+  fbc?: string;
+}) {
+  const pixelId = process.env.META_PIXEL_ID?.trim();
+  const accessToken = process.env.META_CAPI_ACCESS_TOKEN?.trim();
+  if (!pixelId || !accessToken) return;
+
+  // Privacidade estrita: NÃO transmite dados pessoais (nome/telefone), faixa de investimento
+  // nem informações sensíveis de saúde. Apenas event_id para deduplicação e sinais técnicos.
+  const userData: Record<string, string> = {};
+  if (params.clientIp && params.clientIp !== "unknown") {
+    userData.client_ip_address = params.clientIp;
+  }
+  if (params.userAgent) {
+    userData.client_user_agent = params.userAgent;
+  }
+  if (params.fbp) userData.fbp = params.fbp;
+  if (params.fbc) userData.fbc = params.fbc;
+
+  const body: Record<string, unknown> = {
+    data: [
+      {
+        event_name: "Lead",
+        event_time: Math.floor(Date.now() / 1000),
+        event_id: params.eventId,
+        action_source: "website",
+        event_source_url: params.eventSourceUrl,
+        user_data: userData,
+        custom_data: {
+          content_name: "Programa Paciente Modelo",
+        },
+      },
+    ],
+  };
+
+  const testCode = process.env.META_CAPI_TEST_EVENT_CODE?.trim();
+  if (testCode) {
+    body.test_event_code = testCode;
+  }
+
+  try {
+    const endpoint = `https://graph.facebook.com/v21.0/${encodeURIComponent(
+      pixelId,
+    )}/events?access_token=${encodeURIComponent(accessToken)}`;
+
+    await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch {
+    // Falha assíncrona na CAPI não invalida o cadastro confirmado no CRM
+  }
+}
+
+export async function POST(request: NextRequest) {
+  const now = Date.now();
+  cleanupOldEntries(now);
+
+  const clientIp = getClientIp(request);
+
+  let rawBody: Record<string, unknown>;
+  try {
+    rawBody = (await request.json()) as Record<string, unknown>;
+  } catch {
+    return NextResponse.json(
+      { ok: false, message: "Formato de solicitação inválido." },
+      { status: 400 },
+    );
+  }
+
+  // 1. Proteção anti-spam (honeypot)
+  const honeypot =
+    typeof rawBody.company_website === "string" ? rawBody.company_website.trim() : "";
+  if (honeypot.length > 0) {
+    return NextResponse.json(
+      { ok: false, message: "Solicitação recusada pela verificação de segurança." },
+      { status: 400 },
+    );
+  }
+
+  // 2. Rate limiting por IP
+  const ipState = rateLimitByIp.get(clientIp);
+  if (ipState && now < ipState.resetAt) {
+    if (ipState.count >= IP_MAX_ATTEMPTS) {
+      return NextResponse.json(
+        {
+          ok: false,
+          message:
+            "Muitas tentativas recentes a partir desta conexão. Aguarde alguns minutos e tente novamente.",
+        },
+        { status: 429 },
+      );
+    }
+    ipState.count += 1;
+  } else {
+    rateLimitByIp.set(clientIp, { count: 1, resetAt: now + IP_WINDOW_MS });
+  }
+
+  // 3. Validação estrita dos campos obrigatórios
+  const nome =
+    typeof rawBody.nome === "string" ? rawBody.nome.trim().replace(/\s+/g, " ") : "";
+  const whatsappRaw = typeof rawBody.whatsapp === "string" ? rawBody.whatsapp : "";
+  const whatsappDigits = normalizePhoneDigits(whatsappRaw);
+  const faixaInvestimento =
+    typeof rawBody.faixa_investimento === "string"
+      ? rawBody.faixa_investimento.trim()
+      : "";
+  const consentimento = rawBody.consentimento_contato === true;
+
+  const errors: Record<string, string> = {};
+
+  const nameParts = nome.split(" ").filter((p) => p.length >= 2);
+  if (nome.length < 4 || nameParts.length < 2 || nome.length > 140) {
+    errors.nome = "Informe seu nome e sobrenome completos.";
+  }
+
+  if (!isValidBrazilianPhone(whatsappDigits)) {
+    errors.whatsapp = "Informe um número de WhatsApp válido com DDD.";
+  }
+
+  if (!ALLOWED_INVESTMENT_VALUES.has(faixaInvestimento)) {
+    errors.faixa_investimento = "Selecione uma faixa de investimento válida.";
+  }
+
+  if (!consentimento) {
+    errors.consentimento_contato =
+      "É necessário aceitar o contato e a Política de Privacidade.";
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message: "Verifique os campos destacados antes de continuar.",
+        errors,
+      },
+      { status: 400 },
+    );
+  }
+
+  // 4. Prevenção de cadastros duplicados no servidor
+  const previousTs = recentSubmissionsByPhone.get(whatsappDigits);
+  if (previousTs && now - previousTs < DUPLICATE_WINDOW_MS) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message:
+          "Já identificamos um cadastro recente para este WhatsApp. Nossa equipe já recebeu sua candidatura.",
+      },
+      { status: 409 },
+    );
+  }
+
+  // 5. Verificação obrigatória do endpoint de webhook (não simula envio bem-sucedido)
+  const webhookUrl = process.env.CRM_WEBHOOK_URL?.trim();
+  if (!webhookUrl) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message:
+          "O endpoint de integração comercial (CRM_WEBHOOK_URL) ainda não foi configurado neste ambiente. Seus dados foram preservados.",
+      },
+      { status: 503 },
+    );
+  }
+
+  const sanitizeStr = (val: unknown, maxLen = 250) =>
+    typeof val === "string" ? val.trim().slice(0, maxLen) : "";
+
+  const leadPayload = {
+    nome,
+    whatsapp: whatsappDigits,
+    faixa_investimento: faixaInvestimento,
+    consentimento_contato: true,
+    origem: sanitizeStr(rawBody.origem, 100) || "landing_page_paciente_modelo",
+    utm_source: sanitizeStr(rawBody.utm_source, 150),
+    utm_medium: sanitizeStr(rawBody.utm_medium, 150),
+    utm_campaign: sanitizeStr(rawBody.utm_campaign, 150),
+    utm_content: sanitizeStr(rawBody.utm_content, 150),
+    utm_term: sanitizeStr(rawBody.utm_term, 150),
+    fbclid: sanitizeStr(rawBody.fbclid, 200),
+    gclid: sanitizeStr(rawBody.gclid, 200),
+    landing_page: sanitizeStr(rawBody.landing_page, 500),
+    data_cadastro: new Date().toISOString(),
+  };
+
+  try {
+    const webhookHeaders: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    const webhookSecret = process.env.CRM_WEBHOOK_SECRET?.trim();
+    if (webhookSecret) {
+      webhookHeaders["X-Bodincision-Webhook-Secret"] = webhookSecret;
+    }
+
+    const webhookResponse = await fetch(webhookUrl, {
+      method: "POST",
+      headers: webhookHeaders,
+      body: JSON.stringify(leadPayload),
+      signal: AbortSignal.timeout(10000),
+    });
+
+    if (!webhookResponse.ok) {
+      return NextResponse.json(
+        {
+          ok: false,
+          message:
+            "Não foi possível confirmar o registro junto ao nosso sistema de atendimento. Tente novamente em instantes.",
+        },
+        { status: 502 },
+      );
+    }
+
+    recentSubmissionsByPhone.set(whatsappDigits, now);
+
+    // Dispara CAPI deduplicada com o mesmo event_id sem enviar PII
+    const eventId = sanitizeStr(rawBody.event_id, 100);
+    if (eventId) {
+      await sendMetaCapiLead({
+        eventId,
+        eventSourceUrl: leadPayload.landing_page || request.url,
+        clientIp,
+        userAgent: request.headers.get("user-agent") || "",
+        fbp: sanitizeStr(rawBody.fbp, 150) || undefined,
+        fbc: sanitizeStr(rawBody.fbc, 150) || undefined,
+      });
+    }
+
+    return NextResponse.json(
+      { ok: true, message: "Candidatura registrada com sucesso." },
+      { status: 201 },
+    );
+  } catch {
+    return NextResponse.json(
+      {
+        ok: false,
+        message:
+          "Tempo esgotado ao comunicar com o servidor de atendimento. Seus dados foram preservados; tente novamente.",
+      },
+      { status: 504 },
+    );
+  }
+}

@@ -2,11 +2,9 @@ export interface BeforeAfterCase {
   id: string;
   procedureLabel: string;
   description: string;
-  /** Caminhos opcionais para fotografias reais devidamente autorizadas (WebP/AVIF). */
-  beforeImage?: string;
-  afterImage?: string;
-  beforeAlt?: string;
-  afterAlt?: string;
+  /** Caminho opcional para fotografia clínica autorizada no formato 1476x1100 (WebP/AVIF). */
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface VideoStoryItem {
@@ -82,8 +80,8 @@ export const LANDING_CONTENT = {
         text: "Acompanhamento profissional.",
       },
     ],
-    // Imagem provisória de estúdio para ambientação da Hero; substituir pela foto oficial da marca.
-    backgroundImage: "/images/hero-editorial.jpg",
+    // Imagem de estúdio em WebP otimizada localmente para LCP da Hero
+    backgroundImage: "/images/hero-editorial.webp",
     backgroundAlt: "Estética corporal Bodincision em iluminação editorial bordô",
   },
   form: {
@@ -119,25 +117,43 @@ export const LANDING_CONTENT = {
     disclaimer:
       "Os resultados são individuais e podem variar de acordo com as características de cada paciente e a indicação do tratamento.",
     cta: "QUERO PARTICIPAR DA SELEÇÃO",
-    // Inserir aqui exclusivamente fotografias clínicas reais e devidamente autorizadas.
+    // Fotografias clínicas autorizadas otimizadas em WebP local (1476x1100 px)
     cases: [
       {
         id: "case-01",
-        procedureLabel: "Registro clínico autorizado — Caso 01",
+        procedureLabel: "Registro clínico autorizado — Foto 01",
+        image: "/images/resultado-01.webp",
+        imageAlt:
+          "Resultado individual de tratamento corporal — Foto 01 (Antes e Depois)",
         description:
           "Protocolo corporal definido após avaliação presencial individualizada, respeitando proporções e indicação clínica.",
       },
       {
         id: "case-02",
-        procedureLabel: "Registro clínico autorizado — Caso 02",
+        procedureLabel: "Registro clínico autorizado — Foto 02",
+        image: "/images/resultado-02.webp",
+        imageAlt:
+          "Resultado individual de tratamento corporal — Foto 02 (Antes e Depois)",
         description:
           "Planejamento personalizado voltado à harmonia do contorno corporal conforme perfil e objetivos da paciente.",
       },
       {
         id: "case-03",
-        procedureLabel: "Registro clínico autorizado — Caso 03",
+        procedureLabel: "Registro clínico autorizado — Foto 03",
+        image: "/images/resultado-03.webp",
+        imageAlt:
+          "Resultado individual de tratamento corporal — Foto 03 (Antes e Depois)",
         description:
           "Acompanhamento completo em todas as etapas do protocolo, conduzido conforme critérios técnicos e de segurança.",
+      },
+      {
+        id: "case-04",
+        procedureLabel: "Registro clínico autorizado — Foto 04",
+        image: "/images/resultado-04.webp",
+        imageAlt:
+          "Resultado individual de tratamento corporal — Foto 04 (Antes e Depois)",
+        description:
+          "Conduta individualizada com registro fotográfico padronizado em ambiente clínico mediante autorização formal.",
       },
     ] as BeforeAfterCase[],
   },
@@ -154,7 +170,7 @@ export const LANDING_CONTENT = {
       "Orientações sobre todas as etapas do tratamento.",
     ],
     cta: "QUERO ME CANDIDATAR",
-    image: "/images/program-suite.jpg",
+    image: "/images/program-suite.webp",
     imageAlt: "Ambiente privativo de avaliação da Bodincision",
   },
   howItWorks: {
@@ -245,7 +261,7 @@ export const LANDING_CONTENT = {
           "Acolhimento institucional, discrição e acompanhamento organizado em todas as fases do programa.",
       },
     ],
-    image: "/images/clinic-environment.jpg",
+    image: "/images/clinic-environment.webp",
     imageAlt: "Espaço institucional da Bodincision",
   },
   faq: {
