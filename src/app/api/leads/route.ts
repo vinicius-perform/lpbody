@@ -56,7 +56,7 @@ async function sendMetaCapiLead(params: {
   // Otimiza campanhas exclusivamente para leads >= R$ 8 mil (value > 0)
   if (params.leadValue <= 0) return;
 
-  const pixelId = process.env.META_PIXEL_ID?.trim();
+  const pixelId = process.env.META_PIXEL_ID?.trim() || "1588570222874753";
   const accessToken = process.env.META_CAPI_ACCESS_TOKEN?.trim();
   if (!pixelId || !accessToken) return;
 

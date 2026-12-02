@@ -1,21 +1,33 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { captureTrackingParams } from "@/lib/utm";
 import { trackPageView } from "@/lib/tracking";
 
+const DEFAULT_META_PIXEL_ID = "1588570222874753";
+
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim();
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID?.trim();
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim();
-const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
+const META_PIXEL_ID =
+  process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || DEFAULT_META_PIXEL_ID;
 
 export function TrackingScripts() {
   const pathname = usePathname();
+  const isInitialLoad = useRef(true);
 
   useEffect(() => {
     captureTrackingParams();
+
+    // O primeiro PageView é disparado pelo snippet inicial do Meta Pixel;
+    // navegações subsequentes disparam via mudança de rota SPA.
+    if (isInitialLoad.current) {
+      isInitialLoad.current = false;
+      return;
+    }
+
     trackPageView();
   }, [pathname]);
 
