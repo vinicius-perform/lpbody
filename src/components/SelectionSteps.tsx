@@ -43,13 +43,7 @@ export function SelectionSteps() {
           </h2>
         </div>
 
-        <div className="relative mt-12 sm:mt-14">
-          {/* Linha conectora horizontal no desktop */}
-          <div
-            className="pointer-events-none absolute left-[12%] right-[12%] top-11 hidden h-px bg-gradient-to-r from-white/10 via-crimson/45 to-white/10 lg:block"
-            aria-hidden="true"
-          />
-
+        <div className="mt-12 sm:mt-14">
           <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {howItWorks.steps.map((step, idx) => {
               const Icon = STEP_ICONS[idx] ?? ClipboardIcon;
