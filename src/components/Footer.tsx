@@ -1,5 +1,5 @@
 import React from "react";
-import { LANDING_CONTENT, SITE_CONFIG } from "@/data/landing-content";
+import { LANDING_CONTENT } from "@/data/landing-content";
 import { BrandLogo } from "./BrandLogo";
 import { TrackedLink } from "./TrackedLink";
 
@@ -7,16 +7,9 @@ export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#0B0606] pt-12 pb-24 sm:pt-14 md:pb-14 text-[#B8ABA5]">
       <div className="mx-auto max-w-[1220px] px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-          <div className="space-y-4">
+        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+          <div>
             <BrandLogo variant="light" size="sm" />
-            <p className="max-w-md text-xs leading-relaxed text-[#9C8E88]">
-              {SITE_CONFIG.legal.companyName} — CNPJ: {SITE_CONFIG.legal.cnpj}
-              <br />
-              {SITE_CONFIG.legal.address}
-              <br />
-              {SITE_CONFIG.legal.technicalDirector}
-            </p>
           </div>
 
           <div className="flex flex-col gap-3 md:items-end">
