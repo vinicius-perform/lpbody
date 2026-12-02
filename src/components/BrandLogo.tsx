@@ -8,52 +8,50 @@ interface BrandLogoProps {
 export function BrandLogo({ variant = "light", size = "md" }: BrandLogoProps) {
   const isLight = variant === "light";
   const textColor = isLight ? "text-white" : "text-ink";
-  const subColor = isLight ? "text-[#D5CCC7]" : "text-ink-muted";
-  const markSize = size === "sm" ? "h-8 w-8" : "h-9 w-9";
+  const subColor = isLight ? "text-[#9EB1D6]" : "text-ink-muted";
+  const markSize = size === "sm" ? "h-8 w-8" : "h-10 w-10";
 
   return (
     <div className="inline-flex items-center gap-3 select-none" aria-label="Bodyincision">
       <svg
         className={markSize}
-        viewBox="0 0 40 40"
+        viewBox="0 0 44 44"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
-        <rect
-          x="1"
-          y="1"
-          width="38"
-          height="38"
-          rx="10"
-          stroke={isLight ? "rgba(255,255,255,0.2)" : "rgba(90,15,10,0.24)"}
-          strokeWidth="1.2"
-          fill={isLight ? "rgba(90,15,10,0.35)" : "rgba(90,15,10,0.06)"}
+        <circle
+          cx="22"
+          cy="22"
+          r="20.5"
+          stroke={isLight ? "rgba(138,176,255,0.28)" : "rgba(38,67,133,0.22)"}
+          strokeWidth="1"
+          fill={isLight ? "rgba(25,44,88,0.28)" : "rgba(38,67,133,0.06)"}
         />
-        {/* Monograma arquitetônico que remete a contorno corporal e precisão institucional */}
+        {/* Monograma caligráfico fluido inspirado na assinatura visual da Bodyincision */}
         <path
-          d="M14.5 10.5C18.5 10.5 22.5 12.2 22.5 15.6C22.5 18.1 20.1 19.6 17.8 20.1C21.2 20.7 24.5 22.6 24.5 25.8C24.5 29.2 20.6 30.5 15.2 30.5"
-          stroke={isLight ? "#FFFFFF" : "#5A0F0A"}
-          strokeWidth="1.75"
+          d="M16 11.5C21.2 10.2 26.8 11.4 27.6 15.2C28.2 18 24.8 19.9 21 20.6C25.5 21 29.5 23.1 29 27C28.4 31.2 22.8 33.4 16.5 32.5"
+          stroke={isLight ? "#FFFFFF" : "#0B101B"}
+          strokeWidth="1.9"
           strokeLinecap="round"
         />
         <path
-          d="M25.5 10.5C23.1 13.8 22.4 17.5 23.8 20.4C25.3 23.5 25.1 27.1 23 30.5"
-          stroke="#B3251C"
-          strokeWidth="1.75"
+          d="M17.8 11.8C16.2 17.8 15.4 25.4 16.8 32.2"
+          stroke={isLight ? "#8AB0FF" : "#264385"}
+          strokeWidth="1.8"
           strokeLinecap="round"
         />
       </svg>
       <div className="flex flex-col leading-none">
         <span
-          className={`text-[17px] sm:text-[18px] font-semibold tracking-[0.18em] uppercase ${textColor}`}
+          className={`font-serif text-[22px] sm:text-[24px] font-medium tracking-[0.02em] ${textColor}`}
         >
           Bodyincision
         </span>
         <span
-          className={`mt-1 text-[9px] font-medium tracking-[0.24em] uppercase ${subColor}`}
+          className={`mt-1 text-[9px] font-medium tracking-[0.22em] uppercase ${subColor}`}
         >
-          Estética Corporal
+          Protocolos em estética corporal
         </span>
       </div>
     </div>

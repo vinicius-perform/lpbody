@@ -10,11 +10,11 @@ export function InstitutionalMarquee() {
         <div key={`${prefix}-${repeatIndex}`} className="flex items-center">
           {items.map((text, idx) => (
             <React.Fragment key={`${prefix}-${repeatIndex}-${idx}`}>
-              <span className="px-5 sm:px-7 text-[11px] sm:text-xs font-semibold tracking-[0.26em] uppercase text-[#E5DAD4]">
+              <span className="px-5 sm:px-7 text-[11px] sm:text-xs font-semibold tracking-[0.26em] uppercase text-[#D8E2F5]">
                 {text}
               </span>
               <span
-                className="h-1 w-1 rounded-full bg-crimson"
+                className="h-1 w-1 rounded-full bg-[#8AB0FF]"
                 aria-hidden="true"
               />
             </React.Fragment>
@@ -26,8 +26,8 @@ export function InstitutionalMarquee() {
 
   return (
     <div
-      className="relative overflow-hidden border-y border-white/10 bg-[#170B0B] py-3.5"
-      aria-label="Bodyincision — Estética Corporal e Programa Paciente Modelo"
+      className="relative overflow-hidden border-y border-[#8AB0FF]/15 bg-[#080D1B] py-3.5"
+      aria-label="Bodyincision — Protocolos em Estética Corporal e Programa Paciente Modelo"
     >
       <div className="animate-marquee">
         {renderTrack("a")}

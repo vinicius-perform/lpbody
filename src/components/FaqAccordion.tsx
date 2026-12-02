@@ -25,7 +25,7 @@ export function FaqAccordion() {
           </span>
           <h2
             id="faq-heading"
-            className="mt-2.5 text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-ink"
+            className="mt-2.5 font-serif text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-[-0.015em] text-ink"
           >
             {faq.title}
           </h2>

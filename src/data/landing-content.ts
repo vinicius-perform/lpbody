@@ -70,31 +70,33 @@ export const SITE_CONFIG = {
 
 export const LANDING_CONTENT = {
   hero: {
-    badge: "PROGRAMA PACIENTE MODELO",
-    headline: "Seu próximo passo para transformar o contorno do seu corpo começa aqui.",
+    badge: "SELEÇÃO OFICIAL • PACIENTE MODELO",
+    headline:
+      "Contorno corporal definido e pele visivelmente mais lisa — em condições exclusivas.",
     subheadline:
-      "Participe da seleção de pacientes modelo da Bodyincision e tenha acesso à possibilidade de realizar tratamentos estéticos corporais em condições diferenciadas.",
+      "A Bodyincision abriu a seleção para o Programa Paciente Modelo. Candidate-se agora para ter a possibilidade de realizar protocolos avançados em estética corporal e tratamento de celulites com condições diferenciadas.",
     benefits: [
       {
         id: "conditions",
-        text: "Condições especiais para pacientes selecionadas.",
+        text: "Condições comerciais exclusivas reservadas às selecionadas.",
       },
       {
         id: "evaluation",
-        text: "Avaliação individualizada.",
+        text: "Protocolo direcionado para celulite, flacidez e contorno corporal.",
       },
       {
         id: "followup",
-        text: "Acompanhamento profissional.",
+        text: "Avaliação presencial individualizada e acompanhamento completo.",
       },
     ],
     // Imagem de estúdio em WebP otimizada localmente para LCP da Hero
     backgroundImage: "/images/hero-editorial.webp",
-    backgroundAlt: "Estética corporal Bodyincision em iluminação editorial bordô",
+    backgroundAlt: "Protocolos em estética corporal Bodyincision em iluminação azul safira",
   },
   form: {
-    title: "Candidate-se a paciente modelo",
-    subtitle: "Preencha seus dados para participar do processo de seleção da Bodyincision.",
+    title: "Candidate-se à seleção agora",
+    subtitle:
+      "Preencha seus dados abaixo. Nossa equipe entrará em contato pelo WhatsApp para avaliar seu perfil.",
     fields: {
       nameLabel: "Nome completo",
       namePlaceholder: "Digite seu nome completo",
@@ -108,20 +110,20 @@ export const LANDING_CONTENT = {
     submitButton: "QUERO SER PACIENTE MODELO",
     submittingButton: "ENVIANDO CANDIDATURA...",
     microcopy:
-      "Seus dados serão utilizados para que nossa equipe entre em contato sobre o processo de seleção.",
+      "Atendimento sigiloso. Seus dados serão usados apenas pela equipe Bodyincision para contato sobre a seleção.",
   },
   marquee: {
     items: [
       "BODYINCISION",
-      "ESTÉTICA CORPORAL",
-      "PACIENTE MODELO",
-      "CUIDADO INDIVIDUALIZADO",
+      "PROTOCOLOS EM ESTÉTICA CORPORAL",
+      "TRATAMENTO DE CELULITES",
+      "PROGRAMA PACIENTE MODELO",
     ],
   },
   results: {
-    title: "Resultados reais. Transformações individuais.",
+    title: "Resultados reais. Pele mais firme e contorno renovado.",
     subtitle:
-      "Conheça resultados de tratamentos realizados conforme as características e necessidades de cada paciente.",
+      "Confira transformações reais de pacientes atendidas conforme a indicação técnica e as características de cada corpo.",
     disclaimer:
       "Os resultados são individuais e podem variar de acordo com as características de cada paciente e a indicação do tratamento.",
     cta: "QUERO PARTICIPAR DA SELEÇÃO",
@@ -182,31 +184,31 @@ export const LANDING_CONTENT = {
     imageAlt: "Ambiente privativo de avaliação da Bodyincision",
   },
   howItWorks: {
-    title: "Como se tornar uma paciente modelo?",
+    title: "Do seu cadastro ao protocolo ideal em 4 passos.",
     steps: [
       {
         number: "01",
-        title: "Cadastro",
+        title: "Cadastro rápido",
         description:
-          "Preencha o formulário com seus dados e sua disponibilidade de investimento.",
+          "Informe seu nome, WhatsApp e disponibilidade de investimento no formulário desta página em menos de 1 minuto.",
       },
       {
         number: "02",
         title: "Contato da equipe",
         description:
-          "Nossa equipe entrará em contato para conhecer suas expectativas e apresentar as informações do programa.",
+          "Nossa equipe entra em contato pelo WhatsApp para ouvir suas queixas, alinhar expectativas e explicar o programa.",
       },
       {
         number: "03",
-        title: "Avaliação",
+        title: "Avaliação presencial",
         description:
-          "Será realizada uma avaliação para identificar a indicação e a elegibilidade para o tratamento.",
+          "Analisamos as áreas desejadas e o grau da celulite ou contorno para definir a indicação técnica e sua elegibilidade.",
       },
       {
         number: "04",
-        title: "Seleção",
+        title: "Seleção e condições",
         description:
-          "Caso seja elegível, você receberá as orientações e condições disponíveis para participar do programa.",
+          "Sendo elegível, você recebe todas as orientações e tem acesso às condições diferenciadas do Programa Paciente Modelo.",
       },
     ],
   },
@@ -344,8 +346,8 @@ export const LANDING_CONTENT = {
     ] as FaqItem[],
   },
   finalCta: {
-    title: "Sua transformação pode começar com uma decisão.",
-    text: "Candidate-se ao programa paciente modelo da Bodyincision e conheça as possibilidades disponíveis para o seu perfil.",
+    title: "Dê o próximo passo para se sentir segura em cada ângulo.",
+    text: "Envie sua candidatura ao Programa Paciente Modelo da Bodyincision e descubra as condições exclusivas disponíveis para o seu perfil.",
     button: "QUERO SER PACIENTE MODELO",
   },
   footer: {

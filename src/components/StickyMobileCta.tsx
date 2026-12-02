@@ -29,13 +29,13 @@ export function StickyMobileCta() {
 
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-espresso/95 px-4 py-3 backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-[#8AB0FF]/20 bg-espresso/95 px-4 py-3 backdrop-blur-md md:hidden"
       style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
     >
       <button
         type="button"
         onClick={() => scrollToQualificationForm("form-candidatura")}
-        className="flex w-full items-center justify-center gap-2 rounded-[10px] bg-crimson px-5 py-3.5 text-xs font-semibold tracking-[0.1em] uppercase text-white shadow-lg active:scale-[0.99]"
+        className="flex w-full items-center justify-center gap-2 rounded-full border border-[#8AB0FF]/35 bg-gradient-to-r from-[#1E366D] via-[#3459A8] to-[#1E366D] px-5 py-3.5 text-xs font-semibold tracking-[0.1em] uppercase text-white shadow-lg active:scale-[0.99]"
       >
         <span>QUERO SER PACIENTE MODELO</span>
         <ArrowRightIcon className="w-4 h-4" />

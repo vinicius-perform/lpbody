@@ -1,40 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  /* Paleta Institucional Bodincision (centralizada para fácil substituição futura) */
-  --brand-burgundy: #5A0F0A;
-  --brand-burgundy-soft: #751912;
-  --brand-espresso: #110909;
-  --brand-crimson: #B3251C;
-  --brand-crimson-hover: #981E16;
-  --brand-offwhite: #F7F5F0;
-  --brand-offwhite-muted: #EDE8DF;
+  /* Paleta Oficial Bodyincision — Obsidian Noturno + Azul Safira + Branco Editorial */
+  --brand-obsidian: #050811;
+  --brand-navy-deep: #0B1222;
+  --brand-sapphire: #264385;
+  --brand-sapphire-bright: #3B63BA;
+  --brand-sapphire-hover: #2E519E;
+  --brand-ice-glow: #8AB0FF;
+  --brand-offwhite: #F3F5FA;
+  --brand-offwhite-muted: #E6EAF3;
   --brand-white: #FFFFFF;
-  --brand-ink: #111111;
-  --brand-ink-muted: #4A4442;
-  --brand-ink-subtle: #6E6562;
-  --brand-on-dark-muted: #D5CCC7;
-  --brand-on-dark-subtle: #A89A94;
-  --brand-border-dark: rgba(255, 255, 255, 0.12);
-  --brand-border-light: rgba(17, 17, 17, 0.1);
+  --brand-ink: #0B101B;
+  --brand-ink-muted: #454E63;
+  --brand-ink-subtle: #667085;
+  --brand-on-dark-muted: #C8D2E6;
+  --brand-on-dark-subtle: #8C99B5;
+  --brand-border-dark: rgba(138, 176, 255, 0.18);
+  --brand-border-light: rgba(11, 16, 27, 0.1);
 
   /* Superfícies */
-  --surface-dark: var(--brand-espresso);
+  --surface-dark: var(--brand-obsidian);
   --surface-light: var(--brand-offwhite);
   --surface-white: var(--brand-white);
 
-  /* Raios e elevações */
+  /* Raios */
   --radius-card: 16px;
   --radius-control: 10px;
   --radius-pill: 9999px;
 }
 
 @theme inline {
-  --color-burgundy: var(--brand-burgundy);
-  --color-burgundy-soft: var(--brand-burgundy-soft);
-  --color-espresso: var(--brand-espresso);
-  --color-crimson: var(--brand-crimson);
-  --color-crimson-hover: var(--brand-crimson-hover);
+  --color-burgundy: var(--brand-sapphire);
+  --color-burgundy-soft: var(--brand-sapphire-bright);
+  --color-espresso: var(--brand-obsidian);
+  --color-navy-deep: var(--brand-navy-deep);
+  --color-crimson: var(--brand-sapphire-bright);
+  --color-crimson-hover: var(--brand-sapphire-hover);
+  --color-ice-glow: var(--brand-ice-glow);
   --color-offwhite: var(--brand-offwhite);
   --color-offwhite-muted: var(--brand-offwhite-muted);
   --color-ink: var(--brand-ink);
@@ -51,7 +54,7 @@ html {
 }
 
 body {
-  background-color: var(--brand-espresso);
+  background-color: var(--brand-obsidian);
   color: var(--brand-ink);
   font-family: var(--font-sans);
   overflow-x: clip;
@@ -95,7 +98,6 @@ body {
   animation: fade-up-subtle 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Respeito integral a preferências de redução de movimento */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -108,8 +110,7 @@ body {
   }
 }
 
-/* Foco acessível visível */
 :focus-visible {
-  outline: 2px solid var(--brand-crimson);
+  outline: 2px solid var(--brand-sapphire-bright);
   outline-offset: 2px;
 }

@@ -20,7 +20,7 @@ const cormorant = Cormorant_Garamond({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#110909",
+  themeColor: "#050811",
 };
 
 export const metadata: Metadata = {

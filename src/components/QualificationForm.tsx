@@ -246,16 +246,16 @@ export function QualificationForm() {
     <div
       id="form-candidatura"
       ref={cardRef}
-      className="relative rounded-2xl border border-white/15 bg-white p-6 sm:p-8 text-ink shadow-[0_28px_70px_-18px_rgba(0,0,0,0.7)]"
+      className="relative rounded-2xl border border-[#8AB0FF]/25 bg-white p-6 sm:p-8 text-ink shadow-[0_28px_70px_-18px_rgba(5,8,17,0.85)]"
     >
-      {/* Linha sutil superior em bordô/vermelho institucional */}
+      {/* Linha especular luminosa no topo do card */}
       <div
-        className="absolute inset-x-6 top-0 h-[2px] rounded-full bg-gradient-to-r from-burgundy via-crimson to-burgundy"
+        className="absolute inset-x-8 top-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#3B63BA] to-transparent"
         aria-hidden="true"
       />
 
       <div className="mb-5">
-        <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-ink">
+        <h2 className="font-serif text-2xl sm:text-[28px] font-medium tracking-tight text-ink">
           {LANDING_CONTENT.form.title}
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
@@ -285,7 +285,7 @@ export function QualificationForm() {
             className="block text-[13px] font-semibold tracking-wide text-ink mb-1.5"
           >
             {LANDING_CONTENT.form.fields.nameLabel}
-            <span className="text-crimson ml-0.5" aria-hidden="true">*</span>
+            <span className="text-red-600 ml-0.5" aria-hidden="true">*</span>
           </label>
           <input
             id="lead-nome"
@@ -303,14 +303,14 @@ export function QualificationForm() {
             placeholder={LANDING_CONTENT.form.fields.namePlaceholder}
             aria-invalid={Boolean(errors.nome)}
             aria-describedby={errors.nome ? "lead-nome-error" : undefined}
-            className={`w-full rounded-[10px] border bg-offwhite/55 px-4 py-3 text-base text-ink placeholder:text-ink-subtle/80 transition-colors focus:bg-white focus:outline-none ${
+            className={`w-full rounded-[10px] border bg-offwhite/65 px-4 py-3 text-base text-ink placeholder:text-ink-subtle/80 transition-colors focus:bg-white focus:outline-none ${
               errors.nome
-                ? "border-crimson focus:border-crimson"
+                ? "border-red-500 focus:border-red-600"
                 : "border-ink/15 focus:border-burgundy"
             }`}
           />
           {errors.nome && (
-            <p id="lead-nome-error" className="mt-1.5 text-xs font-medium text-crimson">
+            <p id="lead-nome-error" className="mt-1.5 text-xs font-medium text-red-600">
               {errors.nome}
             </p>
           )}
@@ -323,7 +323,7 @@ export function QualificationForm() {
             className="block text-[13px] font-semibold tracking-wide text-ink mb-1.5"
           >
             {LANDING_CONTENT.form.fields.whatsappLabel}
-            <span className="text-crimson ml-0.5" aria-hidden="true">*</span>
+            <span className="text-red-600 ml-0.5" aria-hidden="true">*</span>
           </label>
           <input
             id="lead-whatsapp"
@@ -338,14 +338,14 @@ export function QualificationForm() {
             placeholder={LANDING_CONTENT.form.fields.whatsappPlaceholder}
             aria-invalid={Boolean(errors.whatsapp)}
             aria-describedby={errors.whatsapp ? "lead-whatsapp-error" : undefined}
-            className={`w-full rounded-[10px] border bg-offwhite/55 px-4 py-3 text-base text-ink placeholder:text-ink-subtle/80 transition-colors focus:bg-white focus:outline-none ${
+            className={`w-full rounded-[10px] border bg-offwhite/65 px-4 py-3 text-base text-ink placeholder:text-ink-subtle/80 transition-colors focus:bg-white focus:outline-none ${
               errors.whatsapp
-                ? "border-crimson focus:border-crimson"
+                ? "border-red-500 focus:border-red-600"
                 : "border-ink/15 focus:border-burgundy"
             }`}
           />
           {errors.whatsapp && (
-            <p id="lead-whatsapp-error" className="mt-1.5 text-xs font-medium text-crimson">
+            <p id="lead-whatsapp-error" className="mt-1.5 text-xs font-medium text-red-600">
               {errors.whatsapp}
             </p>
           )}
@@ -355,7 +355,7 @@ export function QualificationForm() {
         <fieldset>
           <legend className="block text-[13px] font-semibold tracking-wide text-ink mb-2">
             {LANDING_CONTENT.form.fields.investmentLabel}
-            <span className="text-crimson ml-0.5" aria-hidden="true">*</span>
+            <span className="text-red-600 ml-0.5" aria-hidden="true">*</span>
           </legend>
           <div className="grid grid-cols-1 gap-2" role="radiogroup">
             {INVESTMENT_OPTIONS.map((option) => {
@@ -365,8 +365,8 @@ export function QualificationForm() {
                   key={option.id}
                   className={`flex items-center justify-between rounded-[10px] border px-4 py-3 text-sm font-medium transition-all cursor-pointer select-none ${
                     selected
-                      ? "border-burgundy bg-burgundy/[0.06] text-burgundy shadow-[inset_0_0_0_1px_#5A0F0A]"
-                      : "border-ink/15 bg-offwhite/45 text-ink hover:border-ink/30 hover:bg-offwhite"
+                      ? "border-burgundy bg-burgundy/[0.07] text-burgundy shadow-[inset_0_0_0_1px_#264385]"
+                      : "border-ink/15 bg-offwhite/55 text-ink hover:border-ink/30 hover:bg-offwhite"
                   }`}
                 >
                   <input
@@ -393,7 +393,7 @@ export function QualificationForm() {
             })}
           </div>
           {errors.faixa_investimento && (
-            <p className="mt-1.5 text-xs font-medium text-crimson">
+            <p className="mt-1.5 text-xs font-medium text-red-600">
               {errors.faixa_investimento}
             </p>
           )}
@@ -403,7 +403,7 @@ export function QualificationForm() {
         {serverError && (
           <div
             role="alert"
-            className="rounded-[10px] border border-crimson/30 bg-crimson/[0.07] px-3.5 py-2.5 text-xs leading-relaxed font-medium text-burgundy"
+            className="rounded-[10px] border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs leading-relaxed font-medium text-red-800"
           >
             {serverError}
           </div>
@@ -422,7 +422,7 @@ export function QualificationForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="group flex w-full items-center justify-center gap-2.5 rounded-[10px] bg-crimson px-6 py-4 text-[13px] sm:text-sm font-semibold tracking-[0.1em] uppercase text-white shadow-[0_14px_30px_-10px_rgba(179,37,28,0.6)] transition-all duration-200 hover:bg-crimson-hover disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
+          className="group flex w-full items-center justify-center gap-2.5 rounded-full border border-[#8AB0FF]/35 bg-gradient-to-r from-[#1E366D] via-[#3459A8] to-[#1E366D] px-6 py-4 text-[13px] sm:text-sm font-semibold tracking-[0.1em] uppercase text-white shadow-[0_14px_34px_-10px_rgba(43,78,158,0.65),inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-200 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70 cursor-pointer"
         >
           {isSubmitting ? (
             <>
