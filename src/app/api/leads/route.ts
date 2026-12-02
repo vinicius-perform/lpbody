@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { INVESTMENT_OPTIONS } from "@/data/landing-content";
+import {
+  appendLeadViaAppsScript,
+  appendLeadViaGoogleSheetsApi,
+  isGoogleSheetsApiConfigured,
+  type LeadRecord,
+} from "@/lib/google-sheets";
 import { isValidBrazilianPhone, normalizePhoneDigits } from "@/lib/phone";
 
 const ALLOWED_INVESTMENT_VALUES = new Set<string>(
@@ -92,7 +98,7 @@ async function sendMetaCapiLead(params: {
       signal: AbortSignal.timeout(5000),
     });
   } catch {
-    // Falha assíncrona na CAPI não invalida o cadastro confirmado no CRM
+    // Falha assíncrona na CAPI não invalida o cadastro confirmado
   }
 }
 
@@ -189,14 +195,17 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // 5. Verificação obrigatória do endpoint de webhook (não simula envio bem-sucedido)
-  const webhookUrl = process.env.CRM_WEBHOOK_URL?.trim();
-  if (!webhookUrl) {
+  // 5. Verifica destinos configurados (Google Sheets Webhook / Google Sheets API / CRM Webhook)
+  const sheetsWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
+  const sheetsApiReady = isGoogleSheetsApiConfigured();
+  const crmWebhookUrl = process.env.CRM_WEBHOOK_URL?.trim();
+
+  if (!sheetsWebhookUrl && !sheetsApiReady && !crmWebhookUrl) {
     return NextResponse.json(
       {
         ok: false,
         message:
-          "O endpoint de integração comercial (CRM_WEBHOOK_URL) ainda não foi configurado neste ambiente. Seus dados foram preservados.",
+          "A conexão com a planilha do Google Sheets ainda não foi finalizada no servidor (configure GOOGLE_SHEETS_WEBHOOK_URL ou as credenciais da Google Sheets API em .env.local). Seus dados foram preservados.",
       },
       { status: 503 },
     );
@@ -205,7 +214,7 @@ export async function POST(request: NextRequest) {
   const sanitizeStr = (val: unknown, maxLen = 250) =>
     typeof val === "string" ? val.trim().slice(0, maxLen) : "";
 
-  const leadPayload = {
+  const leadPayload: LeadRecord = {
     nome,
     whatsapp: whatsappDigits,
     faixa_investimento: faixaInvestimento,
@@ -223,32 +232,40 @@ export async function POST(request: NextRequest) {
   };
 
   try {
-    const webhookHeaders: Record<string, string> = {
-      "Content-Type": "application/json",
-    };
-    const webhookSecret = process.env.CRM_WEBHOOK_SECRET?.trim();
-    if (webhookSecret) {
-      webhookHeaders["X-Bodincision-Webhook-Secret"] = webhookSecret;
+    const tasks: Promise<void>[] = [];
+
+    if (sheetsApiReady) {
+      tasks.push(appendLeadViaGoogleSheetsApi(leadPayload));
     }
 
-    const webhookResponse = await fetch(webhookUrl, {
-      method: "POST",
-      headers: webhookHeaders,
-      body: JSON.stringify(leadPayload),
-      signal: AbortSignal.timeout(10000),
-    });
+    if (sheetsWebhookUrl) {
+      tasks.push(appendLeadViaAppsScript(sheetsWebhookUrl, leadPayload));
+    }
 
-    if (!webhookResponse.ok) {
-      return NextResponse.json(
-        {
-          ok: false,
-          message:
-            "Não foi possível confirmar o registro junto ao nosso sistema de atendimento. Tente novamente em instantes.",
-        },
-        { status: 502 },
+    if (crmWebhookUrl) {
+      const webhookHeaders: Record<string, string> = {
+        "Content-Type": "application/json",
+      };
+      const webhookSecret = process.env.CRM_WEBHOOK_SECRET?.trim();
+      if (webhookSecret) {
+        webhookHeaders["X-Bodincision-Webhook-Secret"] = webhookSecret;
+      }
+
+      tasks.push(
+        fetch(crmWebhookUrl, {
+          method: "POST",
+          headers: webhookHeaders,
+          body: JSON.stringify(leadPayload),
+          signal: AbortSignal.timeout(10000),
+        }).then((res) => {
+          if (!res.ok) {
+            throw new Error(`CRM webhook error: HTTP ${res.status}`);
+          }
+        }),
       );
     }
 
+    await Promise.all(tasks);
     recentSubmissionsByPhone.set(whatsappDigits, now);
 
     // Dispara CAPI deduplicada com o mesmo event_id sem enviar PII
@@ -273,9 +290,9 @@ export async function POST(request: NextRequest) {
       {
         ok: false,
         message:
-          "Tempo esgotado ao comunicar com o servidor de atendimento. Seus dados foram preservados; tente novamente.",
+          "Não foi possível registrar sua candidatura na planilha no momento. Seus dados foram preservados; tente novamente em instantes.",
       },
-      { status: 504 },
+      { status: 502 },
     );
   }
 }
