@@ -16,8 +16,8 @@ export function StickyMobileCta() {
     const updateVisibility = () => {
       rafId = 0;
       const rect = selectionEl.getBoundingClientRect();
-      // Exibe somente a partir da seção PROCESSO DE SELEÇÃO (#como-funciona) em diante
-      const reachedSelection = rect.top <= window.innerHeight * 0.85;
+      // Exibe somente quando o usuário entra efetivamente na seção PROCESSO DE SELEÇÃO (#como-funciona)
+      const reachedSelection = rect.top <= window.innerHeight * 0.45;
       setVisible(reachedSelection);
     };
 
